@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white text-navy-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent-500/15 text-navy-950;
+  }
+}
+
+@layer components {
+  .deck-scroll {
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-y: contain;
+  }
+
+  .deck-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide-snap {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-600;
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgba(19, 42, 74, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(19, 42, 74, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .grid-backdrop-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/**
+ * Compact vertical rhythm on short viewports (1280x720 laptops, projectors).
+ * Slides stay readable and mostly fit without the deck losing its proportions
+ * on larger displays.
+ */
+@media (max-height: 820px) {
+  /* Doubled class selectors so these win over responsive Tailwind utilities. */
+  .slide-shell.slide-shell {
+    padding-top: 68px;
+    padding-bottom: 32px;
+  }
+
+  .slide-head.slide-head {
+    margin-bottom: 18px;
+  }
+
+  .slide-title.slide-title {
+    font-size: 34px;
+  }
+
+  .slide-head-sub.slide-head-sub {
+    margin-top: 8px;
+  }
+
+  .compact-card.compact-card {
+    padding: 10px 12px;
+  }
+
+  .compact-chip.compact-chip {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
